@@ -27,3 +27,7 @@ beautifulsoup4>=4.12.0
 pytest>=8.2.0
 pytest-mock>=3.14.0
 respx>=0.21.1
+pyarrow
+
+#.venv/bin/pip install -e ".[semantic]"
+#.venv/bin/pip install -e ".[gateway]"

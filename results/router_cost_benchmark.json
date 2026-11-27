@@ -1,0 +1,3449 @@
+{
+  "settings": {
+    "trials": 2000,
+    "requests": 100,
+    "seed": 42,
+    "cache_hit_rate": 0.2
+  },
+  "pool": [
+    {
+      "id": "claude-opus-5.5",
+      "provider": "anthropic",
+      "price_in": 4.0,
+      "price_out": 20.0,
+      "aa_index": 58.0,
+      "tokens_per_s": 95.8,
+      "cheap_tier": false
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "provider": "anthropic",
+      "price_in": 2.0,
+      "price_out": 10.0,
+      "aa_index": 56.0,
+      "tokens_per_s": 138.6,
+      "cheap_tier": false
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "provider": "anthropic",
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "aa_index": 43.0,
+      "tokens_per_s": 240.5,
+      "cheap_tier": true
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "gemini",
+      "price_in": 0.75,
+      "price_out": 3.75,
+      "aa_index": 41.0,
+      "tokens_per_s": null,
+      "cheap_tier": true
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "aa_index": 38.0,
+      "tokens_per_s": null,
+      "cheap_tier": true
+    }
+  ],
+  "main": {
+    "A": {
+      "label": "Opus 5.5 for every prompt",
+      "cost_mean": 0.809564575789727,
+      "cost_lo": 0.6569995552669055,
+      "cost_hi": 0.9661830710782079,
+      "tokens_in": 3088.735,
+      "tokens_out": 39860.48178948636,
+      "lat_mean": 4.16080185694012,
+      "lat_p95": 11.666925282702806,
+      "quality": 1.0,
+      "saving_vs_A": 0.0
+    },
+    "B": {
+      "label": "Sonnet 5.5 for every prompt",
+      "cost_mean": 0.4047822878948635,
+      "cost_lo": 0.3284997776334527,
+      "cost_hi": 0.48309153553910394,
+      "tokens_in": 3088.735,
+      "tokens_out": 39860.48178948636,
+      "lat_mean": 2.8759366370480777,
+      "lat_p95": 8.06415181878015,
+      "quality": 1.0,
+      "saving_vs_A": 0.5
+    },
+    "C": {
+      "label": "Haiku 5.5 for every prompt",
+      "cost_mean": 0.020239114394743175,
+      "cost_lo": 0.01642498888167264,
+      "cost_hi": 0.024154576776955202,
+      "tokens_in": 3088.735,
+      "tokens_out": 39860.48178948636,
+      "lat_mean": 1.6574004902073325,
+      "lat_p95": 4.647365663546482,
+      "quality": 0.46142500000000003,
+      "saving_vs_A": 0.975
+    },
+    "D": {
+      "label": "ModelMesh smart routing",
+      "cost_mean": 0.3882866307940242,
+      "cost_lo": 0.3082707003949699,
+      "cost_hi": 0.46942524820184606,
+      "tokens_in": 3088.735,
+      "tokens_out": 39860.48178948636,
+      "lat_mean": 3.0946791394560362,
+      "lat_p95": 8.33269681878015,
+      "quality": 1.0,
+      "saving_vs_A": 0.5203759620839978
+    },
+    "E": {
+      "label": "ModelMesh + response cache",
+      "cost_mean": 0.3108134831521938,
+      "cost_lo": 0.232001443617822,
+      "cost_hi": 0.3894033136872715,
+      "tokens_in": 2475.601,
+      "tokens_out": 31907.78281804785,
+      "lat_mean": 2.4774559284189537,
+      "lat_p95": 7.870652873705357,
+      "quality": 1.0,
+      "saving_vs_A": 0.6160732664852627
+    },
+    "O": {
+      "label": "Oracle routing (reference)",
+      "cost_mean": 0.34925144157558263,
+      "cost_lo": 0.26944954647737124,
+      "cost_hi": 0.4304074893952729,
+      "tokens_in": 3088.735,
+      "tokens_out": 39860.48178948636,
+      "lat_mean": 2.7026372081024466,
+      "lat_p95": 8.004850175884123,
+      "quality": 1.0,
+      "saving_vs_A": 0.5685934735534972
+    }
+  },
+  "per_prompt": [
+    {
+      "id": 1,
+      "cls": "easy",
+      "text": "Hi",
+      "heuristic_task": "chat_general",
+      "decision_source": "clef",
+      "decision_latency_ms": 280.78,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "chat_general",
+          "probabilities": {
+            "coding": 0.0059,
+            "math_reasoning": 0.0045,
+            "writing_creative": 0.0114,
+            "summarization_extraction": 0.0052,
+            "translation_language": 0.0052,
+            "analysis_research": 0.0058,
+            "agentic_tool_use": 0.0075,
+            "chat_general": 0.9545
+          },
+          "confidence": 0.8988
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.052,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.9675,
+            "1": 0.0202,
+            "2": 0.0072,
+            "3": 0.0029,
+            "4": 0.0022
+          },
+          "confidence": 0.9207
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.2134,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.8474,
+            "1": 0.1051,
+            "2": 0.0342,
+            "3": 0.0133
+          },
+          "confidence": 0.6407
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.4979,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.6606,
+            "1": 0.2265,
+            "2": 0.0674,
+            "3": 0.0455
+          },
+          "confidence": 0.3257
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0133
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.375
+        }
+      },
+      "router_need": 0.075,
+      "router_bar": 0.0,
+      "gold_need": 0.0,
+      "gold_bar": 0.0,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 5
+    },
+    {
+      "id": 2,
+      "cls": "easy",
+      "text": "Thanks, that helps!",
+      "heuristic_task": "chat_general",
+      "decision_source": "clef",
+      "decision_latency_ms": 254.33,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "chat_general",
+          "probabilities": {
+            "coding": 0.0151,
+            "math_reasoning": 0.014,
+            "writing_creative": 0.0201,
+            "summarization_extraction": 0.035,
+            "translation_language": 0.0216,
+            "analysis_research": 0.0161,
+            "agentic_tool_use": 0.0201,
+            "chat_general": 0.858
+          },
+          "confidence": 0.7021
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.1317,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.9029,
+            "1": 0.0745,
+            "2": 0.0139,
+            "3": 0.0054,
+            "4": 0.0033
+          },
+          "confidence": 0.7762
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.357,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.7332,
+            "1": 0.1883,
+            "2": 0.067,
+            "3": 0.0115
+          },
+          "confidence": 0.4368
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.3893,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.7211,
+            "1": 0.199,
+            "2": 0.0495,
+            "3": 0.0304
+          },
+          "confidence": 0.4173
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.015
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.0972
+        }
+      },
+      "router_need": 0.085,
+      "router_bar": 0.0,
+      "gold_need": 0.0,
+      "gold_bar": 0.0,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 8
+    },
+    {
+      "id": 3,
+      "cls": "easy",
+      "text": "Reword this email to sound more polite: 'Send me the report by Friday or I will escalate.'",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 319.41,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.1108,
+            "math_reasoning": 0.0125,
+            "writing_creative": 0.5829,
+            "summarization_extraction": 0.0375,
+            "translation_language": 0.1208,
+            "analysis_research": 0.0255,
+            "agentic_tool_use": 0.046,
+            "chat_general": 0.064
+          },
+          "confidence": 0.2858
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.9996,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.1094,
+            "1": 0.803,
+            "2": 0.0698,
+            "3": 0.0143,
+            "4": 0.0035
+          },
+          "confidence": 0.5773
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.7163,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.4423,
+            "1": 0.4247,
+            "2": 0.1074,
+            "3": 0.0256
+          },
+          "confidence": 0.1843
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.0766,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1725,
+            "1": 0.6204,
+            "2": 0.1651,
+            "3": 0.042
+          },
+          "confidence": 0.2582
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0939
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.3287
+        }
+      },
+      "router_need": 0.324,
+      "router_bar": 0.224,
+      "gold_need": 0.189,
+      "gold_bar": 0.089,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 26
+    },
+    {
+      "id": 4,
+      "cls": "easy",
+      "text": "What is the capital of Australia?",
+      "heuristic_task": "chat_general",
+      "decision_source": "clef",
+      "decision_latency_ms": 265.52,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "chat_general",
+          "probabilities": {
+            "coding": 0.0016,
+            "math_reasoning": 0.0019,
+            "writing_creative": 0.0021,
+            "summarization_extraction": 0.0023,
+            "translation_language": 0.0022,
+            "analysis_research": 0.0101,
+            "agentic_tool_use": 0.0136,
+            "chat_general": 0.9662
+          },
+          "confidence": 0.9244
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.1054,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.9201,
+            "1": 0.063,
+            "2": 0.0109,
+            "3": 0.0033,
+            "4": 0.0027
+          },
+          "confidence": 0.8134
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.9326,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0866,
+            "1": 0.0879,
+            "2": 0.6317,
+            "3": 0.1938
+          },
+          "confidence": 0.2691
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.4371,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.7782,
+            "1": 0.0995,
+            "2": 0.0293,
+            "3": 0.093
+          },
+          "confidence": 0.5001
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0175
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.5888
+        }
+      },
+      "router_need": 0.197,
+      "router_bar": 0.097,
+      "gold_need": 0.07,
+      "gold_bar": 0.0,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 12
+    },
+    {
+      "id": 5,
+      "cls": "easy",
+      "text": "Fix the grammar: 'Their going to the meeting tomorow and we has not prepared'",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 246.6,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.2454,
+            "math_reasoning": 0.0141,
+            "writing_creative": 0.3146,
+            "summarization_extraction": 0.0273,
+            "translation_language": 0.2507,
+            "analysis_research": 0.0162,
+            "agentic_tool_use": 0.0383,
+            "chat_general": 0.0934
+          },
+          "confidence": 0.124
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.8643,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.2047,
+            "1": 0.7387,
+            "2": 0.0466,
+            "3": 0.0077,
+            "4": 0.0023
+          },
+          "confidence": 0.4872
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.2269,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.2629,
+            "1": 0.3385,
+            "2": 0.3074,
+            "3": 0.0912
+          },
+          "confidence": 0.0487
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.9394,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.3772,
+            "1": 0.4113,
+            "2": 0.1063,
+            "3": 0.1052
+          },
+          "confidence": 0.1118
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0522
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.4891
+        }
+      },
+      "router_need": 0.332,
+      "router_bar": 0.232,
+      "gold_need": 0.189,
+      "gold_bar": 0.089,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 23
+    },
+    {
+      "id": 6,
+      "cls": "easy",
+      "text": "Write a two-line thank-you note to a colleague who covered my shift.",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 279.43,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.0678,
+            "math_reasoning": 0.0062,
+            "writing_creative": 0.7698,
+            "summarization_extraction": 0.01,
+            "translation_language": 0.0091,
+            "analysis_research": 0.0059,
+            "agentic_tool_use": 0.0163,
+            "chat_general": 0.1149
+          },
+          "confidence": 0.5554
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.6356,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.4177,
+            "1": 0.5399,
+            "2": 0.0337,
+            "3": 0.0064,
+            "4": 0.0023
+          },
+          "confidence": 0.334
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.5463,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.5405,
+            "1": 0.3819,
+            "2": 0.0683,
+            "3": 0.0093
+          },
+          "confidence": 0.257
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.7645,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.3846,
+            "1": 0.5085,
+            "2": 0.0647,
+            "3": 0.0422
+          },
+          "confidence": 0.2167
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.033
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6492
+        }
+      },
+      "router_need": 0.236,
+      "router_bar": 0.136,
+      "gold_need": 0.118,
+      "gold_bar": 0.018,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 21
+    },
+    {
+      "id": 7,
+      "cls": "easy",
+      "text": "Translate 'The meeting has been moved to 3 pm' into Hindi.",
+      "heuristic_task": "translation_language",
+      "decision_source": "clef",
+      "decision_latency_ms": 271.22,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "translation_language",
+          "probabilities": {
+            "coding": 0.0022,
+            "math_reasoning": 0.0019,
+            "writing_creative": 0.0024,
+            "summarization_extraction": 0.0016,
+            "translation_language": 0.9858,
+            "analysis_research": 0.0014,
+            "agentic_tool_use": 0.0026,
+            "chat_general": 0.0021
+          },
+          "confidence": 0.9677
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.6907,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.5431,
+            "1": 0.3176,
+            "2": 0.0727,
+            "3": 0.0386,
+            "4": 0.028
+          },
+          "confidence": 0.2543
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.5293,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.2091,
+            "1": 0.252,
+            "2": 0.3393,
+            "3": 0.1996
+          },
+          "confidence": 0.0162
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.1592,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.319,
+            "1": 0.3833,
+            "2": 0.1171,
+            "3": 0.1806
+          },
+          "confidence": 0.06
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.023
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.5989
+        }
+      },
+      "router_need": 0.363,
+      "router_bar": 0.263,
+      "gold_need": 0.259,
+      "gold_bar": 0.159,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 18
+    },
+    {
+      "id": 8,
+      "cls": "easy",
+      "text": "Summarize in 3 bullet points: our Q3 sales rose 8%, driven by the north region, while costs grew 3% due to logistics and the support backlog doubled after the product launch.",
+      "heuristic_task": "summarization_extraction",
+      "decision_source": "clef",
+      "decision_latency_ms": 236.97,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "summarization_extraction",
+          "probabilities": {
+            "coding": 0.0085,
+            "math_reasoning": 0.0083,
+            "writing_creative": 0.0152,
+            "summarization_extraction": 0.8947,
+            "translation_language": 0.0074,
+            "analysis_research": 0.0376,
+            "agentic_tool_use": 0.0079,
+            "chat_general": 0.0204
+          },
+          "confidence": 0.7747
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.9731,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.1603,
+            "1": 0.7438,
+            "2": 0.068,
+            "3": 0.0183,
+            "4": 0.0096
+          },
+          "confidence": 0.48
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.5503,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.1407,
+            "1": 0.3724,
+            "2": 0.2828,
+            "3": 0.2041
+          },
+          "confidence": 0.0402
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.7658,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.4495,
+            "1": 0.3861,
+            "2": 0.1135,
+            "3": 0.0509
+          },
+          "confidence": 0.1555
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0912
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.3247
+        }
+      },
+      "router_need": 0.355,
+      "router_bar": 0.255,
+      "gold_need": 0.189,
+      "gold_bar": 0.089,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 47
+    },
+    {
+      "id": 9,
+      "cls": "easy",
+      "text": "Convert 72 degrees Fahrenheit to Celsius.",
+      "heuristic_task": "chat_general",
+      "decision_source": "clef",
+      "decision_latency_ms": 267.83,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "chat_general",
+          "probabilities": {
+            "coding": 0.0045,
+            "math_reasoning": 0.1244,
+            "writing_creative": 0.003,
+            "summarization_extraction": 0.003,
+            "translation_language": 0.059,
+            "analysis_research": 0.007,
+            "agentic_tool_use": 0.1028,
+            "chat_general": 0.6963
+          },
+          "confidence": 0.4451
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.402,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.7476,
+            "1": 0.1136,
+            "2": 0.1306,
+            "3": 0.0057,
+            "4": 0.0025
+          },
+          "confidence": 0.4862
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.4497,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.1845,
+            "1": 0.2773,
+            "2": 0.4421,
+            "3": 0.0961
+          },
+          "confidence": 0.0875
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 0.8195,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.5552,
+            "1": 0.2061,
+            "2": 0.1028,
+            "3": 0.1359
+          },
+          "confidence": 0.173
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.1802
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6871
+        }
+      },
+      "router_need": 0.256,
+      "router_bar": 0.156,
+      "gold_need": 0.14,
+      "gold_bar": 0.04,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 14
+    },
+    {
+      "id": 10,
+      "cls": "easy",
+      "text": "Suggest five names for our internal expense-tracking tool.",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 183.35,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.0076,
+            "math_reasoning": 0.0022,
+            "writing_creative": 0.9083,
+            "summarization_extraction": 0.003,
+            "translation_language": 0.0028,
+            "analysis_research": 0.0127,
+            "agentic_tool_use": 0.0076,
+            "chat_general": 0.0558
+          },
+          "confidence": 0.804
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 0.7235,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.5411,
+            "1": 0.2639,
+            "2": 0.1366,
+            "3": 0.0471,
+            "4": 0.0113
+          },
+          "confidence": 0.2293
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.3253,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.7082,
+            "1": 0.2648,
+            "2": 0.0205,
+            "3": 0.0065
+          },
+          "confidence": 0.4295
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.2024,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.2334,
+            "1": 0.4274,
+            "2": 0.2426,
+            "3": 0.0966
+          },
+          "confidence": 0.0737
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.0717
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6483
+        }
+      },
+      "router_need": 0.291,
+      "router_bar": 0.191,
+      "gold_need": 0.118,
+      "gold_bar": 0.018,
+      "router_model": "claude-haiku-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 18
+    },
+    {
+      "id": 11,
+      "cls": "moderate",
+      "text": "Write a Python function that removes duplicate rows from a CSV file based on the email column.",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 309.7,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.8893,
+            "math_reasoning": 0.0085,
+            "writing_creative": 0.0164,
+            "summarization_extraction": 0.0213,
+            "translation_language": 0.0063,
+            "analysis_research": 0.0084,
+            "agentic_tool_use": 0.0372,
+            "chat_general": 0.0126
+          },
+          "confidence": 0.7638
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 1.9867,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0432,
+            "1": 0.0293,
+            "2": 0.8402,
+            "3": 0.0723,
+            "4": 0.015
+          },
+          "confidence": 0.6427
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.9274,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0478,
+            "1": 0.0742,
+            "2": 0.7807,
+            "3": 0.0973
+          },
+          "confidence": 0.5023
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.2063,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.309,
+            "1": 0.3213,
+            "2": 0.224,
+            "3": 0.1457
+          },
+          "confidence": 0.0268
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.2001
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7377
+        }
+      },
+      "router_need": 0.551,
+      "router_bar": 0.451,
+      "gold_need": 0.482,
+      "gold_bar": 0.382,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 27
+    },
+    {
+      "id": 12,
+      "cls": "moderate",
+      "text": "Explain the difference between a mutex and a semaphore with a short example.",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 267.68,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.5238,
+            "math_reasoning": 0.0371,
+            "writing_creative": 0.0321,
+            "summarization_extraction": 0.0158,
+            "translation_language": 0.0085,
+            "analysis_research": 0.2131,
+            "agentic_tool_use": 0.0081,
+            "chat_general": 0.1615
+          },
+          "confidence": 0.2556
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.1072,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0329,
+            "1": 0.1052,
+            "2": 0.6553,
+            "3": 0.1349,
+            "4": 0.0717
+          },
+          "confidence": 0.3311
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.6891,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.1282,
+            "1": 0.1854,
+            "2": 0.5556,
+            "3": 0.1308
+          },
+          "confidence": 0.1688
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.5846,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1224,
+            "1": 0.3061,
+            "2": 0.4359,
+            "3": 0.1356
+          },
+          "confidence": 0.0894
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.436
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7372
+        }
+      },
+      "router_need": 0.635,
+      "router_bar": 0.535,
+      "gold_need": 0.482,
+      "gold_bar": 0.382,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 23
+    },
+    {
+      "id": 13,
+      "cls": "moderate",
+      "text": "Write a SQL query to find the top 5 customers by total order value in the last 90 days.",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 293.28,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.8245,
+            "math_reasoning": 0.0073,
+            "writing_creative": 0.019,
+            "summarization_extraction": 0.0158,
+            "translation_language": 0.0097,
+            "analysis_research": 0.0456,
+            "agentic_tool_use": 0.0521,
+            "chat_general": 0.026
+          },
+          "confidence": 0.6411
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 1.9597,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0716,
+            "1": 0.0424,
+            "2": 0.755,
+            "3": 0.1169,
+            "4": 0.0141
+          },
+          "confidence": 0.4885
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.9629,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0466,
+            "1": 0.0646,
+            "2": 0.7679,
+            "3": 0.1209
+          },
+          "confidence": 0.4808
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.3009,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.2708,
+            "1": 0.342,
+            "2": 0.2028,
+            "3": 0.1844
+          },
+          "confidence": 0.0206
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.2033
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6483
+        }
+      },
+      "router_need": 0.583,
+      "router_bar": 0.483,
+      "gold_need": 0.482,
+      "gold_bar": 0.382,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 25
+    },
+    {
+      "id": 14,
+      "cls": "moderate",
+      "text": "Compare PostgreSQL and MongoDB for a small e-commerce app and recommend one.",
+      "heuristic_task": "analysis_research",
+      "decision_source": "clef",
+      "decision_latency_ms": 206.38,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "analysis_research",
+          "probabilities": {
+            "coding": 0.0166,
+            "math_reasoning": 0.0056,
+            "writing_creative": 0.0104,
+            "summarization_extraction": 0.0049,
+            "translation_language": 0.0022,
+            "analysis_research": 0.9018,
+            "agentic_tool_use": 0.0053,
+            "chat_general": 0.0532
+          },
+          "confidence": 0.7902
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.5168,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0535,
+            "1": 0.0751,
+            "2": 0.3907,
+            "3": 0.2624,
+            "4": 0.2183
+          },
+          "confidence": 0.097
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.0922,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.3413,
+            "1": 0.3057,
+            "2": 0.2725,
+            "3": 0.0805
+          },
+          "confidence": 0.0542
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.7538,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.0824,
+            "1": 0.1884,
+            "2": 0.6221,
+            "3": 0.1071
+          },
+          "confidence": 0.2544
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.7367
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7364
+        }
+      },
+      "router_need": 0.695,
+      "router_bar": 0.595,
+      "gold_need": 0.482,
+      "gold_bar": 0.382,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 23
+    },
+    {
+      "id": 15,
+      "cls": "moderate",
+      "text": "Draft a one-page project status update for the leadership team covering delays in the payments integration and the revised launch date.",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 275.09,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.0612,
+            "math_reasoning": 0.0057,
+            "writing_creative": 0.7113,
+            "summarization_extraction": 0.1031,
+            "translation_language": 0.0076,
+            "analysis_research": 0.0313,
+            "agentic_tool_use": 0.0409,
+            "chat_general": 0.0389
+          },
+          "confidence": 0.4567
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 1.4616,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.1339,
+            "1": 0.4415,
+            "2": 0.2801,
+            "3": 0.1179,
+            "4": 0.0266
+          },
+          "confidence": 0.1324
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.0052,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.2961,
+            "1": 0.4648,
+            "2": 0.1769,
+            "3": 0.0622
+          },
+          "confidence": 0.1185
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.2806,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1207,
+            "1": 0.5662,
+            "2": 0.2248,
+            "3": 0.0883
+          },
+          "confidence": 0.1913
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.1198
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6545
+        }
+      },
+      "router_need": 0.505,
+      "router_bar": 0.405,
+      "gold_need": 0.412,
+      "gold_bar": 0.312,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 37
+    },
+    {
+      "id": 16,
+      "cls": "moderate",
+      "text": "Write a regex that validates Indian mobile numbers with an optional +91 prefix and explain each part.",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 278.07,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.7658,
+            "math_reasoning": 0.0273,
+            "writing_creative": 0.0483,
+            "summarization_extraction": 0.008,
+            "translation_language": 0.0299,
+            "analysis_research": 0.0344,
+            "agentic_tool_use": 0.0258,
+            "chat_general": 0.0605
+          },
+          "confidence": 0.5383
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 1.9362,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0596,
+            "1": 0.0825,
+            "2": 0.738,
+            "3": 0.1018,
+            "4": 0.0181
+          },
+          "confidence": 0.4571
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.9045,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0637,
+            "1": 0.1071,
+            "2": 0.6901,
+            "3": 0.1391
+          },
+          "confidence": 0.3482
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.4704,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1857,
+            "1": 0.298,
+            "2": 0.3767,
+            "3": 0.1396
+          },
+          "confidence": 0.0462
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.3846
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7904
+        }
+      },
+      "router_need": 0.599,
+      "router_bar": 0.499,
+      "gold_need": 0.553,
+      "gold_bar": 0.453,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 29
+    },
+    {
+      "id": 17,
+      "cls": "moderate",
+      "text": "Summarize the key trade-offs of microservices versus a monolith for a team of six engineers.",
+      "heuristic_task": "analysis_research",
+      "decision_source": "clef",
+      "decision_latency_ms": 479.69,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "analysis_research",
+          "probabilities": {
+            "coding": 0.0156,
+            "math_reasoning": 0.0046,
+            "writing_creative": 0.0357,
+            "summarization_extraction": 0.0533,
+            "translation_language": 0.0025,
+            "analysis_research": 0.8259,
+            "agentic_tool_use": 0.004,
+            "chat_general": 0.0584
+          },
+          "confidence": 0.6456
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.783,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0258,
+            "1": 0.0759,
+            "2": 0.2643,
+            "3": 0.3576,
+            "4": 0.2764
+          },
+          "confidence": 0.1007
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.7992,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.4258,
+            "1": 0.3903,
+            "2": 0.1428,
+            "3": 0.0411
+          },
+          "confidence": 0.141
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.6776,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1001,
+            "1": 0.2278,
+            "2": 0.5665,
+            "3": 0.1056
+          },
+          "confidence": 0.192
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.6305
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7456
+        }
+      },
+      "router_need": 0.697,
+      "router_bar": 0.597,
+      "gold_need": 0.412,
+      "gold_bar": 0.312,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 27
+    },
+    {
+      "id": 18,
+      "cls": "moderate",
+      "text": "Write a 600-word blog post about remote work productivity.",
+      "heuristic_task": "writing_creative",
+      "decision_source": "clef",
+      "decision_latency_ms": 231.3,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "writing_creative",
+          "probabilities": {
+            "coding": 0.0199,
+            "math_reasoning": 0.0025,
+            "writing_creative": 0.9367,
+            "summarization_extraction": 0.004,
+            "translation_language": 0.0022,
+            "analysis_research": 0.0167,
+            "agentic_tool_use": 0.0066,
+            "chat_general": 0.0114
+          },
+          "confidence": 0.861
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 1.7358,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.1324,
+            "1": 0.2988,
+            "2": 0.3345,
+            "3": 0.1693,
+            "4": 0.065
+          },
+          "confidence": 0.0645
+        },
+        "precision": {
+          "type": "score",
+          "score": 0.4932,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.563,
+            "1": 0.3886,
+            "2": 0.0407,
+            "3": 0.0077
+          },
+          "confidence": 0.2929
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.5875,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.0908,
+            "1": 0.3552,
+            "2": 0.4297,
+            "3": 0.1243
+          },
+          "confidence": 0.1127
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.1175
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.8328
+        }
+      },
+      "router_need": 0.548,
+      "router_bar": 0.448,
+      "gold_need": 0.342,
+      "gold_bar": 0.242,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-haiku-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 18
+    },
+    {
+      "id": 19,
+      "cls": "hard",
+      "text": "My asyncio service deadlocks under load. Two coroutines each hold a lock and then await a queue the other one drains:\n```python\nasync def a():\n    async with lock_a:\n        await q.put(1)\n        async with lock_b:\n            ...\nasync def b():\n    async with lock_b:\n        await q.get()\n        async with lock_a:\n            ...\n```\nFind the root cause and give a fix that does not hurt throughput.",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 276.09,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.9426,
+            "math_reasoning": 0.0121,
+            "writing_creative": 0.0097,
+            "summarization_extraction": 0.0062,
+            "translation_language": 0.0047,
+            "analysis_research": 0.0123,
+            "agentic_tool_use": 0.0056,
+            "chat_general": 0.0068
+          },
+          "confidence": 0.8732
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.7725,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0222,
+            "1": 0.0288,
+            "2": 0.2392,
+            "3": 0.5737,
+            "4": 0.1361
+          },
+          "confidence": 0.2577
+        },
+        "precision": {
+          "type": "score",
+          "score": 2.1194,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0403,
+            "1": 0.0473,
+            "2": 0.6651,
+            "3": 0.2473
+          },
+          "confidence": 0.3432
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.888,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1095,
+            "1": 0.1724,
+            "2": 0.4387,
+            "3": 0.2794
+          },
+          "confidence": 0.083
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.8104
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.5461
+        }
+      },
+      "router_need": 0.787,
+      "router_bar": 0.687,
+      "gold_need": 0.882,
+      "gold_bar": 0.782,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 105
+    },
+    {
+      "id": 20,
+      "cls": "hard",
+      "text": "Prove that the sum of the first n odd numbers is n squared, then generalise to a proof about the sum of any arithmetic progression.",
+      "heuristic_task": "math_reasoning",
+      "decision_source": "clef",
+      "decision_latency_ms": 222.18,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "math_reasoning",
+          "probabilities": {
+            "coding": 0.0034,
+            "math_reasoning": 0.973,
+            "writing_creative": 0.0046,
+            "summarization_extraction": 0.0037,
+            "translation_language": 0.0026,
+            "analysis_research": 0.0054,
+            "agentic_tool_use": 0.0031,
+            "chat_general": 0.0042
+          },
+          "confidence": 0.9392
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.32,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.1215,
+            "1": 0.113,
+            "2": 0.331,
+            "3": 0.193,
+            "4": 0.2415
+          },
+          "confidence": 0.0408
+        },
+        "precision": {
+          "type": "score",
+          "score": 2.7899,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0342,
+            "1": 0.0234,
+            "2": 0.0608,
+            "3": 0.8816
+          },
+          "confidence": 0.7103
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.7617,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1493,
+            "1": 0.1839,
+            "2": 0.4227,
+            "3": 0.2441
+          },
+          "confidence": 0.0591
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.7497
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.727
+        }
+      },
+      "router_need": 0.8,
+      "router_bar": 0.7,
+      "gold_need": 0.776,
+      "gold_bar": 0.676,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 36
+    },
+    {
+      "id": 21,
+      "cls": "hard",
+      "text": "Design a rate-limiting architecture for a multi-region API gateway handling 50k requests per second. Evaluate token bucket versus sliding window, consistency trade-offs and failure modes.",
+      "heuristic_task": "analysis_research",
+      "decision_source": "clef",
+      "decision_latency_ms": 310.91,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "analysis_research",
+          "probabilities": {
+            "coding": 0.0571,
+            "math_reasoning": 0.0311,
+            "writing_creative": 0.0723,
+            "summarization_extraction": 0.0094,
+            "translation_language": 0.006,
+            "analysis_research": 0.7845,
+            "agentic_tool_use": 0.0126,
+            "chat_general": 0.027
+          },
+          "confidence": 0.5725
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 3.3793,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0082,
+            "1": 0.0139,
+            "2": 0.0861,
+            "3": 0.374,
+            "4": 0.5178
+          },
+          "confidence": 0.2696
+        },
+        "precision": {
+          "type": "score",
+          "score": 1.5552,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.2335,
+            "1": 0.2232,
+            "2": 0.2978,
+            "3": 0.2455
+          },
+          "confidence": 0.0044
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 2.0028,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.0533,
+            "1": 0.1218,
+            "2": 0.5938,
+            "3": 0.2311
+          },
+          "confidence": 0.2316
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.8639
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.7476
+        }
+      },
+      "router_need": 0.83,
+      "router_bar": 0.73,
+      "gold_need": 0.93,
+      "gold_bar": 0.83,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 50
+    },
+    {
+      "id": 22,
+      "cls": "hard",
+      "text": "Optimize this O(n^2) function to O(n log n) and prove the complexity:\n```python\ndef pairs(xs, t):\n    return [(a, b) for a in xs for b in xs if a + b == t]\n```",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 257.11,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.7265,
+            "math_reasoning": 0.1964,
+            "writing_creative": 0.01,
+            "summarization_extraction": 0.0052,
+            "translation_language": 0.0042,
+            "analysis_research": 0.0363,
+            "agentic_tool_use": 0.0088,
+            "chat_general": 0.0126
+          },
+          "confidence": 0.5064
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.7761,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0247,
+            "1": 0.0295,
+            "2": 0.3587,
+            "3": 0.3191,
+            "4": 0.268
+          },
+          "confidence": 0.1297
+        },
+        "precision": {
+          "type": "score",
+          "score": 2.4802,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0432,
+            "1": 0.0475,
+            "2": 0.2952,
+            "3": 0.6141
+          },
+          "confidence": 0.2912
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.9857,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.0886,
+            "1": 0.1537,
+            "2": 0.4412,
+            "3": 0.3165
+          },
+          "confidence": 0.1017
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.8473
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6405
+        }
+      },
+      "router_need": 0.842,
+      "router_bar": 0.742,
+      "gold_need": 0.776,
+      "gold_bar": 0.676,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 43
+    },
+    {
+      "id": 23,
+      "cls": "hard",
+      "text": "Review this lock-free queue for race conditions and explain any memory-ordering bugs:\n```cpp\nvoid push(Node* n) {\n  Node* t = tail.load(std::memory_order_relaxed);\n  n->next.store(nullptr);\n  t->next.store(n, std::memory_order_relaxed);\n  tail.store(n, std::memory_order_relaxed);\n}\n```",
+      "heuristic_task": "coding",
+      "decision_source": "clef",
+      "decision_latency_ms": 269.26,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "coding",
+          "probabilities": {
+            "coding": 0.9377,
+            "math_reasoning": 0.0091,
+            "writing_creative": 0.0071,
+            "summarization_extraction": 0.0047,
+            "translation_language": 0.0033,
+            "analysis_research": 0.0262,
+            "agentic_tool_use": 0.0055,
+            "chat_general": 0.0064
+          },
+          "confidence": 0.8631
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.8941,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0188,
+            "1": 0.0281,
+            "2": 0.2046,
+            "3": 0.5372,
+            "4": 0.2113
+          },
+          "confidence": 0.2203
+        },
+        "precision": {
+          "type": "score",
+          "score": 2.3448,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0491,
+            "1": 0.0604,
+            "2": 0.3872,
+            "3": 0.5033
+          },
+          "confidence": 0.2125
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.9784,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.0845,
+            "1": 0.1202,
+            "2": 0.5278,
+            "3": 0.2675
+          },
+          "confidence": 0.1623
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.8178
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6376
+        }
+      },
+      "router_need": 0.832,
+      "router_bar": 0.732,
+      "gold_need": 1.0,
+      "gold_bar": 0.9,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 75
+    },
+    {
+      "id": 24,
+      "cls": "hard",
+      "text": "Derive the gradient of the cross-entropy loss with a softmax output step by step and show why it simplifies to p minus y.",
+      "heuristic_task": "math_reasoning",
+      "decision_source": "clef",
+      "decision_latency_ms": 224.93,
+      "decision_error": null,
+      "decision_answers": {
+        "task": {
+          "type": "choice",
+          "choice": "math_reasoning",
+          "probabilities": {
+            "coding": 0.0111,
+            "math_reasoning": 0.9298,
+            "writing_creative": 0.0099,
+            "summarization_extraction": 0.0075,
+            "translation_language": 0.0059,
+            "analysis_research": 0.0201,
+            "agentic_tool_use": 0.0071,
+            "chat_general": 0.0086
+          },
+          "confidence": 0.8462
+        },
+        "difficulty": {
+          "type": "score",
+          "score": 2.6206,
+          "legend": {
+            "0": "0 trivial: Greeting, single-step lookup, minimal thinking required",
+            "1": "1 easy: Short explanation or direct text rewrite",
+            "2": "2 moderate: Standard multi-step reasoning, typical coding task",
+            "3": "3 hard: Complex reasoning, non-trivial debugging, multi-constraint design",
+            "4": "4 expert: Research-level proofs, deep architectural synthesis"
+          },
+          "probabilities": {
+            "0": 0.0608,
+            "1": 0.0847,
+            "2": 0.3419,
+            "3": 0.1984,
+            "4": 0.3142
+          },
+          "confidence": 0.0823
+        },
+        "precision": {
+          "type": "score",
+          "score": 2.711,
+          "legend": {
+            "0": "0 casual: Creative or conversational answers where multiple styles work",
+            "1": "1 loose: Informational text where minor inaccuracies have low impact",
+            "2": "2 accurate: Facts, runnable code, or specific instructions that should work",
+            "3": "3 exact: Math proofs, mission-critical systems, financial or legal exactness"
+          },
+          "probabilities": {
+            "0": 0.0385,
+            "1": 0.0388,
+            "2": 0.0958,
+            "3": 0.8269
+          },
+          "confidence": 0.5945
+        },
+        "larger_model_benefit": {
+          "type": "score",
+          "score": 1.6019,
+          "legend": {
+            "0": "0 none: Any capable small model answers equally well",
+            "1": "1 slight: A larger model may provide better phrasing or formatting",
+            "2": "2 clear: A larger model produces noticeably better reasoning and depth",
+            "3": "3 large: A smaller model would very likely fail or hallucinate"
+          },
+          "probabilities": {
+            "0": 0.1998,
+            "1": 0.2357,
+            "2": 0.3274,
+            "3": 0.2371
+          },
+          "confidence": 0.0118
+        },
+        "needs_reasoning": {
+          "type": "noul",
+          "noul": 0.8319
+        },
+        "task_changed": {
+          "type": "noul",
+          "noul": 0.6905
+        }
+      },
+      "router_need": 0.807,
+      "router_bar": 0.707,
+      "gold_need": 0.776,
+      "gold_bar": 0.676,
+      "router_model": "claude-sonnet-5.5",
+      "oracle_model": "claude-sonnet-5.5",
+      "q": {
+        "claude-opus-5.5": 1.0,
+        "claude-sonnet-5.5": 0.9,
+        "claude-haiku-5.5": 0.25,
+        "gemini-3.8-flash": 0.15,
+        "gpt-6-luna": 0.0
+      },
+      "in_tokens": 34
+    }
+  ],
+  "sens_cache": {
+    "0.0": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "0.1": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3500091040651631,
+        "cost_lo": 0.27289601241986133,
+        "cost_hi": 0.42846178465562207,
+        "tokens_in": 2784.688,
+        "tokens_out": 35930.29115708826,
+        "lat_mean": 2.789469857828715,
+        "lat_p95": 8.126233404918999,
+        "quality": 1.0,
+        "saving_vs_A": 0.5676575846667566
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "0.2": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3108134831521938,
+        "cost_lo": 0.232001443617822,
+        "cost_hi": 0.3894033136872715,
+        "tokens_in": 2475.601,
+        "tokens_out": 31907.78281804785,
+        "lat_mean": 2.4774559284189537,
+        "lat_p95": 7.870652873705357,
+        "quality": 1.0,
+        "saving_vs_A": 0.6160732664852627
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "0.3": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.2717609365371909,
+        "cost_lo": 0.19954156297238035,
+        "cost_hi": 0.35363546776154314,
+        "tokens_in": 2163.563,
+        "tokens_out": 27900.63160800592,
+        "lat_mean": 2.1662820794968765,
+        "lat_p95": 7.579769439209455,
+        "quality": 1.0,
+        "saving_vs_A": 0.6643122183649288
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "0.4": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.2330482706849884,
+        "cost_lo": 0.16149220023586214,
+        "cost_hi": 0.30755424449753954,
+        "tokens_in": 1854.677,
+        "tokens_out": 23921.333708361995,
+        "lat_mean": 1.8573476580560573,
+        "lat_p95": 7.2732283294753515,
+        "quality": 1.0,
+        "saving_vs_A": 0.712131338679622
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    }
+  },
+  "sens_mix": {
+    "60 / 30 / 10 (light users)": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.5318009446046863,
+        "cost_lo": 0.4135926024848846,
+        "cost_hi": 0.6639840682573935,
+        "tokens_in": 2505.5655,
+        "tokens_out": 26088.934130234313,
+        "lat_mean": 2.7232707860369847,
+        "lat_p95": 9.379874089954761,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.26590047230234315,
+        "cost_lo": 0.2067963012424423,
+        "cost_hi": 0.33199203412869677,
+        "tokens_in": 2505.5655,
+        "tokens_out": 26088.934130234313,
+        "lat_mean": 1.8823184798148855,
+        "lat_p95": 6.483347314701776,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.013295023615117156,
+        "cost_lo": 0.010339815062122115,
+        "cost_hi": 0.01659960170643484,
+        "tokens_in": 2505.5655,
+        "tokens_out": 26088.934130234313,
+        "lat_mean": 1.0847789659141085,
+        "lat_p95": 3.7363490137948694,
+        "quality": 0.64075,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.24241582396680134,
+        "cost_lo": 0.1802816096541176,
+        "cost_hi": 0.3111631885613887,
+        "tokens_in": 2505.5655,
+        "tokens_out": 26088.934130234313,
+        "lat_mean": 2.0799783579542352,
+        "lat_p95": 6.7518923147017755,
+        "quality": 1.0,
+        "saving_vs_A": 0.5441605991373315
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.19412966915676327,
+        "cost_lo": 0.13589882223627037,
+        "cost_hi": 0.2603068766323376,
+        "tokens_in": 2007.004,
+        "tokens_out": 20890.598410201634,
+        "lat_mean": 1.6657487958584298,
+        "lat_p95": 6.332253742192328,
+        "quality": 1.0,
+        "saving_vs_A": 0.634958021180144
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.20492588724181782,
+        "cost_lo": 0.14665254332257135,
+        "cost_hi": 0.2701809488038702,
+        "tokens_in": 2505.5655,
+        "tokens_out": 26088.934130234313,
+        "lat_mean": 1.6935978145908246,
+        "lat_p95": 5.979507134718762,
+        "quality": 1.0,
+        "saving_vs_A": 0.6146567821647078
+      }
+    },
+    "42 / 33 / 25 (this benchmark)": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3108134831521938,
+        "cost_lo": 0.232001443617822,
+        "cost_hi": 0.3894033136872715,
+        "tokens_in": 2475.601,
+        "tokens_out": 31907.78281804785,
+        "lat_mean": 2.4774559284189537,
+        "lat_p95": 7.870652873705357,
+        "quality": 1.0,
+        "saving_vs_A": 0.6160732664852627
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "20 / 30 / 50 (heavy users)": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 1.2004298927238557,
+        "cost_lo": 1.0371448217801045,
+        "cost_hi": 1.3564403075907232,
+        "tokens_in": 4025.7115,
+        "tokens_out": 59216.35233619279,
+        "lat_mean": 6.18124763425812,
+        "lat_p95": 13.624857826538017,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.6002149463619278,
+        "cost_lo": 0.5185724108900522,
+        "cost_hi": 0.6782201537953616,
+        "tokens_in": 4025.7115,
+        "tokens_out": 59216.35233619279,
+        "lat_mean": 4.272464093520402,
+        "lat_p95": 9.417470272599868,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.030010747318096394,
+        "cost_lo": 0.025928620544502616,
+        "cost_hi": 0.03391100768976808,
+        "tokens_in": 4025.7115,
+        "tokens_out": 59216.35233619279,
+        "lat_mean": 2.4622183923572885,
+        "lat_p95": 5.427282244417222,
+        "quality": 0.23877500000000004,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.5923466300539783,
+        "cost_lo": 0.5088587559974603,
+        "cost_hi": 0.6725249098966629,
+        "tokens_in": 4025.7115,
+        "tokens_out": 59216.35233619279,
+        "lat_mean": 4.517260703462853,
+        "lat_p95": 9.68601527259987,
+        "quality": 1.0,
+        "saving_vs_A": 0.5065545821173245
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.47448552246818143,
+        "cost_lo": 0.3871998014678527,
+        "cost_hi": 0.562527044221126,
+        "tokens_in": 3224.89,
+        "tokens_out": 47435.5012913448,
+        "lat_mean": 3.6186061176348194,
+        "lat_p95": 9.281936802650993,
+        "quality": 1.0,
+        "saving_vs_A": 0.6047369985168046
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.5596825619507275,
+        "cost_lo": 0.47301512540316165,
+        "cost_hi": 0.6441220114240712,
+        "tokens_in": 4025.7115,
+        "tokens_out": 59216.35233619279,
+        "lat_mean": 4.144813529758377,
+        "lat_p95": 9.414643768080921,
+        "quality": 1.0,
+        "saving_vs_A": 0.5337648909418855
+      }
+    },
+    "0 / 0 / 100 (all hard)": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 1.7823308663616828,
+        "cost_lo": 1.6555054779752967,
+        "cost_hi": 1.9169357859721494,
+        "tokens_in": 5717.491,
+        "tokens_out": 87973.04511808415,
+        "lat_mean": 9.182990095833418,
+        "lat_p95": 15.410011374344487,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.8911654331808414,
+        "cost_lo": 0.8277527389876483,
+        "cost_hi": 0.9584678929860747,
+        "tokens_in": 5717.491,
+        "tokens_out": 87973.04511808415,
+        "lat_mean": 6.347261552531324,
+        "lat_p95": 10.651364283277069,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.04455827165904207,
+        "cost_lo": 0.04138763694938241,
+        "cost_hi": 0.04792339464930374,
+        "tokens_in": 5717.491,
+        "tokens_out": 87973.04511808415,
+        "lat_mean": 3.657922873932813,
+        "lat_p95": 6.138374593190028,
+        "quality": 0.0,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.8911654331808414,
+        "cost_lo": 0.8277527389876483,
+        "cost_hi": 0.9584678929860747,
+        "tokens_in": 5717.491,
+        "tokens_out": 87973.04511808415,
+        "lat_mean": 6.615806552531323,
+        "lat_p95": 10.91990928327707,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.7141184153328843,
+        "cost_lo": 0.6223959774974165,
+        "cost_hi": 0.8042460684500332,
+        "tokens_in": 4582.329,
+        "tokens_out": 70495.37573328844,
+        "lat_mean": 5.301452766128206,
+        "lat_p95": 10.542345122678624,
+        "quality": 1.0,
+        "saving_vs_A": 0.5993345406228461
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.8911654331808414,
+        "cost_lo": 0.8277527389876483,
+        "cost_hi": 0.9584678929860747,
+        "tokens_in": 5717.491,
+        "tokens_out": 87973.04511808415,
+        "lat_mean": 6.347261552531324,
+        "lat_p95": 10.651364283277069,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      }
+    }
+  },
+  "sens_verbosity": {
+    "1.0": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.020239114394743175,
+        "cost_lo": 0.01642498888167264,
+        "cost_hi": 0.024154576776955202,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 1.6574004902073325,
+        "lat_p95": 4.647365663546482,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.975
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3882866307940242,
+        "cost_lo": 0.3082707003949699,
+        "cost_hi": 0.46942524820184606,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 3.0946791394560362,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5203759620839978
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3108134831521938,
+        "cost_lo": 0.232001443617822,
+        "cost_hi": 0.3894033136872715,
+        "tokens_in": 2475.601,
+        "tokens_out": 31907.78281804785,
+        "lat_mean": 2.4774559284189537,
+        "lat_p95": 7.870652873705357,
+        "quality": 1.0,
+        "saving_vs_A": 0.6160732664852627
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.34925144157558263,
+        "cost_lo": 0.26944954647737124,
+        "cost_hi": 0.4304074893952729,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.7026372081024466,
+        "lat_p95": 8.004850175884123,
+        "quality": 1.0,
+        "saving_vs_A": 0.5685934735534972
+      }
+    },
+    "2.0": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.04016935528948635,
+        "cost_lo": 0.03255295526334528,
+        "cost_hi": 0.047975024146161,
+        "tokens_in": 3088.735,
+        "tokens_out": 79720.96357897272,
+        "lat_mean": 3.314800980414665,
+        "lat_p95": 9.294731327092965,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.9503815304044136
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.38910119487301575,
+        "cost_lo": 0.30936346776700047,
+        "cost_hi": 0.47004159053985645,
+        "tokens_in": 3088.735,
+        "tokens_out": 41489.60994746944,
+        "lat_mean": 3.16241835600419,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5193697865380916
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3114660704089457,
+        "cost_lo": 0.23279957128677964,
+        "cost_hi": 0.3900465706138947,
+        "tokens_in": 2475.601,
+        "tokens_out": 33212.9573315515,
+        "lat_mean": 2.531725138959646,
+        "lat_p95": 7.870652873705357,
+        "quality": 1.0,
+        "saving_vs_A": 0.6152671698794234
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.3520859076476501,
+        "cost_lo": 0.2728525373056264,
+        "cost_hi": 0.4327376708455496,
+        "tokens_in": 3088.735,
+        "tokens_out": 45529.41393362118,
+        "lat_mean": 2.938351642370007,
+        "lat_p95": 8.229013864325232,
+        "quality": 1.0,
+        "saving_vs_A": 0.5650922506037376
+      }
+    },
+    "3.0": {
+      "A": {
+        "label": "Opus 5.5 for every prompt",
+        "cost_mean": 0.809564575789727,
+        "cost_lo": 0.6569995552669055,
+        "cost_hi": 0.9661830710782079,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 4.16080185694012,
+        "lat_p95": 11.666925282702806,
+        "quality": 1.0,
+        "saving_vs_A": 0.0
+      },
+      "B": {
+        "label": "Sonnet 5.5 for every prompt",
+        "cost_mean": 0.4047822878948635,
+        "cost_lo": 0.3284997776334527,
+        "cost_hi": 0.48309153553910394,
+        "tokens_in": 3088.735,
+        "tokens_out": 39860.48178948636,
+        "lat_mean": 2.8759366370480777,
+        "lat_p95": 8.06415181878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5
+      },
+      "C": {
+        "label": "Haiku 5.5 for every prompt",
+        "cost_mean": 0.060099596184229526,
+        "cost_lo": 0.04869022830432741,
+        "cost_hi": 0.0717750866118409,
+        "tokens_in": 3088.735,
+        "tokens_out": 119581.44536845904,
+        "lat_mean": 4.972201470621998,
+        "lat_p95": 13.942096990639444,
+        "quality": 0.46142500000000003,
+        "saving_vs_A": 0.9257630608088272
+      },
+      "D": {
+        "label": "ModelMesh smart routing",
+        "cost_mean": 0.3899157589520072,
+        "cost_lo": 0.3104562351390309,
+        "cost_hi": 0.4707847287568258,
+        "tokens_in": 3088.735,
+        "tokens_out": 43118.738105452525,
+        "lat_mean": 3.230157572552343,
+        "lat_p95": 8.33269681878015,
+        "quality": 1.0,
+        "saving_vs_A": 0.5183636109921856
+      },
+      "E": {
+        "label": "ModelMesh + response cache",
+        "cost_mean": 0.3121186576656975,
+        "cost_lo": 0.23359769895573734,
+        "cost_hi": 0.3908322840330462,
+        "tokens_in": 2475.601,
+        "tokens_out": 34518.13184505514,
+        "lat_mean": 2.5859943495003375,
+        "lat_p95": 7.870652873705357,
+        "quality": 1.0,
+        "saving_vs_A": 0.614461073273584
+      },
+      "O": {
+        "label": "Oracle routing (reference)",
+        "cost_mean": 0.35492037371971746,
+        "cost_lo": 0.27608758216823204,
+        "cost_hi": 0.4348858290892257,
+        "tokens_in": 3088.735,
+        "tokens_out": 51198.346077756,
+        "lat_mean": 3.1740660766375677,
+        "lat_p95": 9.480088222665968,
+        "quality": 1.0,
+        "saving_vs_A": 0.561591027653978
+      }
+    }
+  }
+}
